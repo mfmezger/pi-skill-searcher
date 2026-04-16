@@ -187,7 +187,7 @@ class SkillSearchEditor extends CustomEditor {
     }
   }
 
-  private insertSelectedSkill(): void {
+  private insertSelectedSkill(options?: { submit?: boolean }): void {
     if (!this.activeTrigger) return;
 
     const selected = this.visibleMatches[this.selectedIndex];
@@ -199,6 +199,15 @@ class SkillSearchEditor extends CustomEditor {
       currentText.slice(0, this.activeTrigger.start) + prompt + currentText.slice(this.activeTrigger.end);
 
     this.dismissedTriggerKey = undefined;
+
+    if (options?.submit) {
+      const submittedText = nextText.trim();
+      this.setText("");
+      this.refreshSkillMenu();
+      if (submittedText) this.onSubmit?.(submittedText);
+      return;
+    }
+
     this.setText(nextText);
     this.refreshSkillMenu();
   }
@@ -215,7 +224,14 @@ class SkillSearchEditor extends CustomEditor {
         return;
       }
 
-      if (matchesKey(data, "enter") || matchesKey(data, "tab")) {
+      if (matchesKey(data, "enter")) {
+        if (this.visibleMatches.length > 0) {
+          this.insertSelectedSkill({ submit: true });
+          return;
+        }
+      }
+
+      if (matchesKey(data, "tab")) {
         if (this.visibleMatches.length > 0) {
           this.insertSelectedSkill();
           return;
@@ -274,7 +290,7 @@ class SkillSearchEditor extends CustomEditor {
 
     lines.push(
       truncateToWidth(
-        this.editorTheme.selectList.scrollInfo("  ↑↓ navigate • enter/tab insert • enter again sends"),
+        this.editorTheme.selectList.scrollInfo("  ↑↓ navigate • enter send • tab insert • esc close"),
         width,
       ),
     );

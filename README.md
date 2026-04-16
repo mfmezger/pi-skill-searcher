@@ -2,17 +2,21 @@
 
 A pi coding agent extension that lets you type `$` in the editor to open a searchable skill picker.
 
-When you press `Enter` or `Tab` on a highlighted result, the extension replaces the `$query` token with the selected skill's prompt body.
+When you press `Enter` on a highlighted result, the extension immediately sends the selected skill prompt to the LLM. Press `Tab` to insert the skill prompt into the editor without sending it.
 
 ## What it does
 
 - Type `$` to open the skill menu
 - Keep typing to filter skills by name or description
 - Use `↑` / `↓` to move through results
-- Press `Enter` or `Tab` to insert the selected skill prompt into the editor
-- Press `Enter` again to send the prompt to the agent
+- Press `Enter` to send the selected skill prompt to the agent immediately
+- Press `Tab` to insert the selected skill prompt into the editor without sending it
 
 ## Install
+
+```bash
+pi install git:github.com/mfmezger/pi-skill-searcher
+```
 
 ### Option 1: project-local
 
@@ -46,8 +50,8 @@ If you publish this repo, you can also add it as a package in `settings.json`.
 1. Start pi with the extension loaded.
 2. In the editor, type `$`.
 3. Pick a skill from the dropdown.
-4. Press `Enter` to insert the skill prompt.
-5. Press `Enter` again to send it.
+4. Press `Enter` to send the selected skill immediately.
+5. Or press `Tab` if you want to insert it into the editor first.
 
 ## Notes
 
