@@ -1,6 +1,6 @@
 {
   "name": "pi-skill-searcher",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Pi coding agent extension that opens a skill picker when you type $ in the editor.",
@@ -10,6 +10,17 @@
     "extension",
     "skills"
   ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "npm run typecheck && npm run lint"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.12",
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2"
+  },
   "pi": {
     "extensions": [
       "./src/index.ts"

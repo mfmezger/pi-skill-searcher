@@ -45,6 +45,20 @@ If you publish this repo, you can also add it as a package in `settings.json`.
 }
 ```
 
+## Development
+
+```bash
+npm install
+npm run check
+```
+
+Available scripts:
+
+- `npm run typecheck`
+- `npm run lint`
+- `npm run format`
+- `npm run check`
+
 ## Usage
 
 1. Start pi with the extension loaded.
